@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEET 2027 - Subject Chapters</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="subject.css" />
+</head>
+<body>
+  <!-- Main Content -->
+  <main class="container">
+    <div class="top-actions">
+      <a href="index.html" class="back-btn">← Back</a>
+    </div>
+
+    <section class="subject-header">
+      <div class="subject-header-left">
+        <div class="subject-icon-box" id="subjectIconBox" aria-hidden="true"></div>
+        <div>
+          <h1 class="subject-title" id="subjectTitle">Subject</h1>
+          <p class="subject-subtitle" id="subjectSubtitle">Explore all chapters and start learning</p>
+        </div>
+      </div>
+
+      <div class="search-box">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="#555555" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8" />
+          <line x1="21" y1="21" x2="16.65" y2="16.65" />
+        </svg>
+        <input
+          type="search"
+          id="chapterSearchInput"
+          class="search-input"
+          placeholder="Search chapters..."
+          aria-label="Search chapters"
+        />
+      </div>
+    </section>
+
+    <section class="chapters-list" id="chaptersList" aria-label="Chapters">
+      <!-- Chapters rendered dynamically by subject.js -->
+    </section>
+  </main>
+
+  <!-- Chapter Resources Modal -->
+  <div class="modal-backdrop" id="resourceModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <div>
+          <span class="modal-badge" id="modalSubjectBadge">Subject</span>
+          <h2 class="modal-title" id="modalTitle">Chapter Name</h2>
+        </div>
+        <button type="button" class="modal-close" id="closeModalBtn" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body" id="modalBody">
+        <!-- Resources rendered dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="subject.js"></script>
+</body>
+</html>

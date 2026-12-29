@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEET 2027 - Admin Panel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <!-- Admin Passcode Lock -->
+  <div class="lock-overlay" id="adminLockOverlay">
+    <form class="lock-card" id="adminLockForm">
+      <h2 class="lock-title">Admin Access</h2>
+      <p class="lock-subtitle">Enter passcode to manage NEET 2027 Portal</p>
+      <input
+        type="password"
+        id="adminPasscodeInput"
+        class="lock-input"
+        placeholder="Enter passcode"
+        autocomplete="off"
+        required
+      />
+      <p class="lock-error" id="adminLockError"></p>
+      <button type="submit" class="btn-solid red lock-btn">Unlock</button>
+    </form>
+  </div>
+
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="index.html" class="brand">
+        <svg class="brand-icon" viewBox="0 0 64 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M32 4L4 17.5L32 31L60 17.5L32 4Z" fill="#D50C0C" />
+          <path d="M14 23.5V35.5C14 39.5 22.1 43 32 43C41.9 43 50 39.5 50 35.5V23.5L32 32.2L14 23.5Z" fill="#B80808" />
+          <path d="M55 20V35" stroke="#D50C0C" stroke-width="3" stroke-linecap="round" />
+          <circle cx="55" cy="37.5" r="2.8" fill="#D50C0C" />
+        </svg>
+        <span class="brand-text">NEET <span class="brand-year">2027</span> <span class="admin-tag">Admin</span></span>
+      </a>
+
+      <div class="nav-actions">
+        <a href="index.html" class="nav-btn">← Dashboard</a>
+        <a href="subject.html?subject=chemistry" id="previewSubjectLink" class="nav-btn primary">Preview Subject ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="admin-container">
+    <!-- Subject Tabs + Live Stats -->
+    <section class="top-bar">
+      <div class="subject-tabs" role="tablist" aria-label="Subjects">
+        <button type="button" class="tab-btn active" data-subject="chemistry">Chemistry</button>
+        <button type="button" class="tab-btn" data-subject="physics">Physics</button>
+        <button type="button" class="tab-btn" data-subject="biology">Biology</button>
+      </div>
+
+      <div class="stats-row" id="statsRow">
+        <div class="stat-pill"><strong id="statChapters">0</strong> Chapters</div>
+        <div class="stat-pill"><strong id="statLectures">0</strong> Lecture Notes</div>
+        <div class="stat-pill"><strong id="statDpps">0</strong> DPPs</div>
+      </div>
+    </section>
+
+    <!-- Add Chapter & Add Resource Forms -->
+    <section class="forms-grid">
+      <form class="panel-card" id="addChapterForm">
+        <h2 class="panel-title">Add New Chapter</h2>
+        <div class="form-group">
+          <label for="chapterTitleInput">Chapter Name</label>
+          <input type="text" id="chapterTitleInput" placeholder="e.g. Thermodynamics" required />
+        </div>
+        <button type="submit" class="btn-solid">+ Add Chapter</button>
+      </form>
+
+      <form class="panel-card" id="addItemForm">
+        <h2 class="panel-title">Attach Google Drive Link</h2>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="targetChapterSelect">Select Chapter</label>
+            <select id="targetChapterSelect" required></select>
+          </div>
+          <div class="form-group">
+            <label for="itemTypeSelect">Type</label>
+            <select id="itemTypeSelect" required>
+              <option value="lectures">Lectures</option>
+              <option value="notes">Notes</option>
+              <option value="dpp_pdf">DPP PDF</option>
+              <option value="dpp_videos">DPP Videos</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="itemTitleInput">Title</label>
+            <input type="text" id="itemTitleInput" placeholder="e.g. Lecture 1 - First Law" required />
+          </div>
+          <div class="form-group">
+            <label for="itemUrlInput">Google Drive Link</label>
+            <input type="url" id="itemUrlInput" placeholder="https://drive.google.com/..." required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="itemThumbInput">Thumbnail Image URL</label>
+          <input type="url" id="itemThumbInput" placeholder="https://..." required />
+        </div>
+        <button type="submit" class="btn-solid red">+ Add Resource</button>
+      </form>
+    </section>
+
+    <!-- Chapters & Items Monitor -->
+    <section class="monitor-section">
+      <div class="monitor-header">
+        <h2 class="panel-title" id="monitorTitle">Chemistry Chapters</h2>
+        <button type="button" class="btn-outline" id="resetDataBtn">Reset Defaults</button>
+      </div>
+      <div class="admin-chapters-list" id="adminChaptersList"></div>
+    </section>
+  </main>
+
+  <!-- Edit Resource Modal -->
+  <div class="modal-backdrop" id="editModal" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="editModalTitle">
+      <div class="modal-header">
+        <h2 class="panel-title" id="editModalTitle">Edit Resource</h2>
+        <button type="button" class="modal-close" id="closeEditModalBtn" aria-label="Close">×</button>
+      </div>
+      <form id="editItemForm" class="modal-form">
+        <div class="form-group">
+          <label for="editTypeSelect">Type</label>
+          <select id="editTypeSelect" required>
+            <option value="lectures">Lectures</option>
+            <option value="notes">Notes</option>
+            <option value="dpp_pdf">DPP PDF</option>
+            <option value="dpp_videos">DPP Videos</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="editTitleInput">Title</label>
+          <input type="text" id="editTitleInput" required />
+        </div>
+        <div class="form-group">
+          <label for="editUrlInput">Google Drive Link</label>
+          <input type="url" id="editUrlInput" required />
+        </div>
+        <div class="form-group">
+          <label for="editThumbInput">Thumbnail Image URL</label>
+          <input type="url" id="editThumbInput" required />
+        </div>
+        <button type="submit" class="btn-solid red">Save Changes</button>
+      </form>
+    </div>
+  </div>
+
+  <script type="module" src="admin.js"></script>
+</body>
+</html>

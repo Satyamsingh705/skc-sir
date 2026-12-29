@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEET 2027 - Study Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Header -->
+  <header class="navbar">
+    <div class="navbar-inner">
+      <div class="brand">
+        <svg class="brand-icon" viewBox="0 0 64 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M32 4L4 17.5L32 31L60 17.5L32 4Z" fill="#D50C0C" />
+          <path d="M14 23.5V35.5C14 39.5 22.1 43 32 43C41.9 43 50 39.5 50 35.5V23.5L32 32.2L14 23.5Z" fill="#B80808" />
+          <path d="M55 20V35" stroke="#D50C0C" stroke-width="3" stroke-linecap="round" />
+          <circle cx="55" cy="37.5" r="2.8" fill="#D50C0C" />
+        </svg>
+        <span class="brand-text">NEET <span class="brand-year">2027</span></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Top-right decorative wave -->
+  <svg class="wave-top-right" viewBox="0 0 320 140" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <path d="M80 0C140 20 190 70 320 85V0H80Z" fill="#D50C0C" />
+    <path d="M150 0C205 28 245 78 320 105V0H150Z" fill="#9E0606" opacity="0.65" />
+  </svg>
+
+  <!-- Main Dashboard Content -->
+  <main class="main-content">
+    <section class="hero">
+      <h1 class="hero-title">
+        Welcome to <span class="highlight-red">NEET</span> Study Portal
+      </h1>
+      <p class="hero-subtitle">Choose a Subject to Start Learning</p>
+    </section>
+
+    <section class="cards-grid" aria-label="Subjects">
+      <!-- Chemistry Card -->
+      <article class="subject-card" data-subject="chemistry">
+        <div class="card-image-wrap">
+          <img src="chem image.jpg" alt="Chemistry flask icon" class="card-image" />
+        </div>
+        <h2 class="card-title">Chemistry</h2>
+        <button type="button" class="start-btn" data-subject="chemistry">
+          Start Learning <span class="arrow" aria-hidden="true">→</span>
+        </button>
+      </article>
+
+      <!-- Physics Card -->
+      <article class="subject-card" data-subject="physics">
+        <div class="card-image-wrap">
+          <img src="phy image.jpg" alt="Physics atom icon" class="card-image" />
+        </div>
+        <h2 class="card-title">Physics</h2>
+        <button type="button" class="start-btn" data-subject="physics">
+          Start Learning <span class="arrow" aria-hidden="true">→</span>
+        </button>
+      </article>
+
+      <!-- Biology Card -->
+      <article class="subject-card" data-subject="biology">
+        <div class="card-image-wrap">
+          <img src="biology image.jpg" alt="Biology plant leaves icon" class="card-image" />
+        </div>
+        <h2 class="card-title">Biology</h2>
+        <button type="button" class="start-btn" data-subject="biology">
+          Start Learning <span class="arrow" aria-hidden="true">→</span>
+        </button>
+      </article>
+    </section>
+  </main>
+
+  <!-- Bottom decorative waves -->
+  <div class="bottom-waves" aria-hidden="true">
+    <svg class="wave-bottom" viewBox="0 0 1440 160" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0 40C180 0 360 110 560 160H0V40Z" fill="#D50C0C" />
+      <path d="M0 82C160 48 330 128 500 160H0V82Z" fill="#0B0B0B" />
+      <path d="M1100 160C1230 130 1340 50 1440 25V160H1100Z" fill="#D50C0C" />
+      <path d="M1160 160C1270 138 1365 78 1440 58V160H1160Z" fill="#0B0B0B" />
+    </svg>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
