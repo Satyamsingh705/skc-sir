@@ -16,9 +16,15 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("backToSubject").href = `subject.html?subject=${encodeURIComponent(subjectKey)}`;
 
   let activeTab = "lectures";
+  let hasAutoSelectedTab = false;
   let currentChapter = null;
   const tabButtons = document.querySelectorAll(".tab-item");
   const container = document.getElementById("resourcesContainer");
+  const contentSearchInput = document.getElementById("chapterContentSearch");
+
+  contentSearchInput.addEventListener("input", () => {
+    renderResources();
+  });
 
   function matchesTab(item, tab) {
     if (tab === "lectures") return item.type === "lectures" || item.type === "lecture";
@@ -31,10 +37,19 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    const items = (currentChapter.items || []).filter((item) => matchesTab(item, activeTab));
+    const allTabItems = (currentChapter.items || []).filter((item) => matchesTab(item, activeTab));
+    const query = (contentSearchInput?.value || "").trim().toLowerCase();
+    const items = query
+      ? allTabItems.filter((item) => item.title.toLowerCase().includes(query))
+      : allTabItems;
+
+    if (allTabItems.length === 0) {
+      container.innerHTML = `<div class="empty-tab">No ${TAB_LABELS[activeTab]} uploaded for this chapter yet.</div>`;
+      return;
+    }
 
     if (items.length === 0) {
-      container.innerHTML = `<div class="empty-tab">No ${TAB_LABELS[activeTab]} uploaded for this chapter yet.</div>`;
+      container.innerHTML = `<div class="empty-tab">No ${TAB_LABELS[activeTab]} match "${escapeHtml(query)}".</div>`;
       return;
     }
 
@@ -78,6 +93,20 @@ document.addEventListener("DOMContentLoaded", () => {
     } else {
       document.title = `${currentChapter.title} - NEET 2027`;
       document.getElementById("chapterHeading").textContent = `${subject.name}: ${currentChapter.title}`;
+
+      if (!hasAutoSelectedTab) {
+        hasAutoSelectedTab = true;
+        const tabOrder = ["lectures", "notes", "dpp_pdf", "dpp_videos"];
+        const firstNonEmpty = tabOrder.find((tab) =>
+          (currentChapter.items || []).some((item) => matchesTab(item, tab))
+        );
+        if (firstNonEmpty && firstNonEmpty !== activeTab) {
+          activeTab = firstNonEmpty;
+          tabButtons.forEach((b) => {
+            b.classList.toggle("active", b.getAttribute("data-tab") === activeTab);
+          });
+        }
+      }
     }
 
     renderResources();

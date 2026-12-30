@@ -248,6 +248,29 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.monitor-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.admin-search-input {
+  font-family: inherit;
+  font-size: 0.88rem;
+  padding: 6px 14px;
+  border: 1px solid #cccccc;
+  border-radius: 999px;
+  outline: none;
+  width: 220px;
+  background: #ffffff;
+}
+
+.admin-search-input:focus {
+  border-color: #111111;
 }
 
 .admin-chapters-list {
@@ -300,10 +323,46 @@ body {
   color: #ffffff;
 }
 
-.admin-items-list {
+.admin-chapter-actions {
   display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.toggle-chapter-btn {
+  font-family: inherit;
+  font-size: 0.95rem;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid #d0d0d0;
+  background: #ffffff;
+  color: #111111;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.toggle-chapter-btn:hover {
+  background: #f2f2f2;
+}
+
+.admin-chapter-card.open .toggle-chapter-btn {
+  transform: rotate(180deg);
+}
+
+.admin-items-list {
+  display: none;
   flex-direction: column;
   gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid #eeeeee;
+}
+
+.admin-chapter-card.open .admin-items-list {
+  display: flex;
 }
 
 .admin-item-row {

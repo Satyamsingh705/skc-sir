@@ -116,7 +116,16 @@
     <section class="monitor-section">
       <div class="monitor-header">
         <h2 class="panel-title" id="monitorTitle">Chemistry Chapters</h2>
-        <button type="button" class="btn-outline" id="resetDataBtn">Reset Defaults</button>
+        <div class="monitor-actions">
+          <input
+            type="search"
+            id="adminChapterSearch"
+            class="admin-search-input"
+            placeholder="Search chapters..."
+            aria-label="Search chapters"
+          />
+          <button type="button" class="btn-outline" id="resetDataBtn">Reset Defaults</button>
+        </div>
       </div>
       <div class="admin-chapters-list" id="adminChaptersList"></div>
     </section>
